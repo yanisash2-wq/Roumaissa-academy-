@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدرستي أونلاين | تعلم اللغات</title>
+
+<!-- ===== CSS ===== -->
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  direction: rtl;
+}
+
+header {
+  background: #6a1b9a url('logo.png') no-repeat left center;
+  background-size: 50px 50px;
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin: 5px 0 0 0;
+  font-size: 16px;
+}
+
+section {
+  background: white;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #6a1b9a;
+  margin-bottom: 15px;
+}
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.lang-grid div {
+  background: #ede7f6;
+  padding: 15px;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.lang-grid div:hover {
+  transform: scale(1.05);
+  background: #d1c4e9;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input, select, button {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #6a1b9a;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #4a148c;
+}
+
+#result {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  background: #e8f5e9;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #ddd;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <!-- ضع هنا صورة اللوجو في نفس مجلد index.html باسم logo.png -->
+  <h1>🎓 مدرستي أونلاين</h1>
+  <p>تعليم اللغات من A1 إلى C2 مع شهادة</p>
+</header>
+
+<section>
+  <h2>🌍 اللغات المتوفرة</h2>
+  <div class="lang-grid">
+    <div>🇫🇷 الفرنسية</div>
+    <div>🇩🇪 الألمانية</div>
+    <div>🇬🇧 الإنجليزية</div>
+    <div>🇮🇹 الإيطالية</div>
+    <div>🇵🇹 البرتغالية</div>
+    <div>🇰🇷 الكورية</div>
+    <div>🇹🇷 التركية</div>
+    <div>🇷🇺 الروسية</div>
+  </div>
+</section>
+
+<section>
+  <h2>📝 التسجيل و حجز الدورة</h2>
+
+  <form id="bookingForm">
+    <input type="text" id="name" placeholder="الاسم الكامل" required>
+
+    <select id="language" required>
+      <option value="">اختر اللغة</option>
+      <option>الفرنسية</option>
+      <option>الألمانية</option>
+      <option>الإنجليزية</option>
+      <option>الإيطالية</option>
+      <option>البرتغالية</option>
+      <option>الكورية</option>
+      <option>التركية</option>
+      <option>الروسية</option>
+    </select>
+
+    <select id="level" required>
+      <option value="">اختر المستوى</option>
+      <option>A1</option>
+      <option>A2</option>
+      <option>B1</option>
+      <option>B2</option>
+      <option>C1</option>
+      <option>C2</option>
+    </select>
+
+    <select id="type" required>
+      <option value="">نوع الدورة</option>
+      <option>مجموعة</option>
+      <option>خاص</option>
+      <option>محادثة</option>
+    </select>
+
+    <button type="submit">📩 حجز الآن</button>
+  </form>
+
+  <div id="result"></div>
+</section>
+
+<footer>
+  © 2026 مدرستي أونلاين – شهادة بعد كل مستوى
+</footer>
+
+<!-- ===== JavaScript ===== -->
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const language = document.getElementById("language").value;
+  const level = document.getElementById("level").value;
+  const type = document.getElementById("type").value;
+
+  const result = document.getElementById("result");
+  result.style.display = "block";
+  result.innerHTML =
+    "✅ تم التسجيل بنجاح<br><br>" +
+    "👤 الاسم: <b>" + name + "</b><br>" +
+    "🌍 اللغة: <b>" + language + "</b><br>" +
+    "📚 المستوى: <b>" + level + "</b><br>" +
+    "🎯 نوع الدورة: <b>" + type + "</b><br><br>" +
+    "🏅 شهادة معتمدة بعد إكمال المستوى";
+});
+</script>
+
+</body>
+</html>
